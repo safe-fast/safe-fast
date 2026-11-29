@@ -1219,7 +1219,7 @@ function fdaLoad(k){if(FDA[k])return;FDA[k]={st:'load'};const q=encodeURICompone
   fetch('https://api.fda.gov/drug/label.json?search='+q+'&limit=1').then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{const x=j.results&&j.results[0];
     FDA[k]=x?{st:'ok',txt:(x.drug_interactions||[]).join(' ').replace(/\s+/g,' '),set:x.set_id}:{st:'none'};}).catch(e=>{FDA[k]={st:e===404?'none':'err'};}).finally(()=>{if(S.tryK)render();});}
 function fdaHits(a,b){const L=FDA[a];if(!L||L.st!=='ok')return [];const T=fdaTerms(b).map(t=>t.toLowerCase());
-  return L.txt.split(/(?<=[.;])\s+(?=[A-Z(])/).filter(s=>{const l=s.toLowerCase();return T.some(t=>new RegExp('\\b'+t.replace(/[-\s]/g,'[-\\s]?')).test(l));}).slice(0,2).map(s=>s.length>300?s.slice(0,297)+'…':s);}
+  return L.txt.split(/(?<!\b(?:St|Dr|vs|e\.g|i\.e)\.)(?<=[.;])\s+(?=[A-Z(])|\s+(?=\d{1,2}\.\d{1,2}\s+[A-Z])/).map(x=>x.replace(/^\d{1,2}\.\d{1,2}\s+/,'')).filter(s=>{const l=s.toLowerCase();return T.some(t=>new RegExp('\\b'+t.replace(/[-\s]/g,'[-\\s]?')).test(l));}).slice(0,2).map(s=>s.length>300?s.slice(0,297)+'…':s);}
 function fdaBlock(id,k){const live=per[id].items.filter(i=>!i.stop&&DRUGS[i.key]&&i.key!=='other');const keys=[k].concat(live.map(i=>i.key));keys.forEach(fdaLoad);
   if(keys.some(x=>FDA[x].st==='load'))return `<div class="fda"><b>نشرات FDA الرسمية (openFDA)</b><p class="muted">جارٍ البحث في النشرات…</p></div>`;
   if(keys.every(x=>FDA[x].st==='err'))return `<div class="fda"><b>نشرات FDA الرسمية (openFDA)</b><p class="muted">تعذّر الاتصال بـ openFDA الآن.</p></div>`;
