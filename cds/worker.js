@@ -8,7 +8,7 @@ const SOURCE = { label: 'SafeFast Rx (demo rules: IDF-DAR 2021, Heart 2022; pend
 // cls: drug class; t: suggested Ramadan timing; dec: doctor must decide the dose; crit: critical (never skip/double)
 const RULES = [
   { re: /insulin\s*(glargine|detemir|degludec)|lantus|levemir|tresiba|toujeo|basal|nph|isophane/i, cls: 'Basal insulin', t: 'With iftar, dose reduced 15 to 30% (doctor sets the dose)', dec: true },
-  { re: /insulin|novorapid|humalog|aspart|lispro|glulisine/i, cls: 'Mealtime insulin', t: 'Usual dose at iftar, suhoor dose reduced 25 to 50%, no midday dose', dec: true },
+  { re: /insulin|novorapid|humalog|aspart|lispro|glulisine/i, cls: 'Mealtime insulin', t: 'Usual dose at iftar, suhoor dose reduced 50%, no midday dose', dec: true },
   { re: /glibenclamide|glyburide|glipizide|gliclazide|glimepiride/i, cls: 'Sulfonylurea', t: 'Move to iftar; consider dose reduction (avoid glibenclamide)', dec: true },
   { re: /empagliflozin|dapagliflozin|canagliflozin|ertugliflozin|jardiance|forxiga/i, cls: 'SGLT2 inhibitor', t: 'With iftar; consider pausing if elderly, on a diuretic or with weak kidneys' },
   { re: /metformin/i, cls: 'Metformin', t: 'Once daily: with iftar. Twice daily: iftar and suhoor' },
