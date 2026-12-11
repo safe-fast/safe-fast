@@ -36,10 +36,10 @@ iframe{width:100%;height:100%;border:0;background:#fff}
 <script>
 'use strict';
 const TASKS=[
- {k:'t1',t:'خطة مريضة بسيطة',do:'افتح ملف «نورة سعد الشهري» من القائمة، وابنِ خطة أدويتها لرمضان، ثم أرسلها للمريضة.',tip:'لا يوجد جواب واحد صحيح. اختر ما تراه مناسباً كما تفعل في عيادتك.',ok:w=>!!w.eval('per.P2.signed')},
- {k:'t2',t:'مريض بتداخل دوائي',do:'افتح ملف «محمد عبدالله القحطاني». عنده تداخل بين إمباغليفلوزين وفوروسيمايد. قرر ماذا تفعل بإمباغليفلوزين، ثم أكمل خطته وأرسلها.',tip:'اقرأ فاحص التداخلات قبل أن تقرر.',ok:w=>!!w.eval('per.P1.signed'),extra:w=>w.eval('(()=>{const i=per.P1.items.find(x=>x.d.cls==="sglt2");return i?(i.stop?"stop":i.keep?"keep":i.doses.join("+")):""})()')},
- {k:'t3',t:'مريضة على الإنسولين',do:'افتح ملف «منيرة صالح الدوسري»، وابنِ خطتها لرمضان كاملة وأرسلها.',tip:'خذ وقتك في مراجعة الجرعات.',ok:w=>!!w.eval('per.P4.signed'),extra:w=>w.eval('(()=>{const i=per.P4.items.find(x=>x.d.cls==="basal");return i?(i.du||"default"):""})()')},
- {k:'t4',t:'استشارة مختص',do:'اسأل استشاري الغدد الصماء والسكري عن جرعة إنسولين «منيرة صالح الدوسري» من خلال الاستشارة الداخلية في ملفها.',tip:'السؤال يكفي، لا تحتاج تنتظر الرد.',ok:w=>w.eval('(per.P4.cons||[]).some(c=>c.sp==="endo")')}
+ {k:'t1',t:'خطة مريضة بسيطة',do:'افتح ملف «نورة سعد الشهري» من القائمة، وابنِ خطة أدويتها لرمضان، ثم أرسلها للمريضة.',tip:'لا يوجد جواب واحد صحيح. اختر ما تراه مناسباً كما تفعل في عيادتك.',pid:'P2',hint:'الخطة لم تُرسل بعد. أكّد كل دواء بزر «أكّد»، ثم اضغط «اعتمد الخطة وأرسلها للمريض» في آخر صفحة الطبيب.',ok:w=>!!w.eval('per.P2.signed')},
+ {k:'t2',t:'مريض بتداخل دوائي',do:'افتح ملف «محمد عبدالله القحطاني». عنده تداخل بين إمباغليفلوزين وفوروسيمايد. قرر ماذا تفعل بإمباغليفلوزين، ثم أكمل خطته وأرسلها.',tip:'اقرأ فاحص التداخلات قبل أن تقرر.',pid:'P1',hint:'خطة محمد لم تُرسل بعد. قرر في إمباغليفلوزين، أكّد كل الأسطر، ثم اضغط «اعتمد الخطة وأرسلها للمريض» في آخر الصفحة.',ok:w=>!!w.eval('per.P1.signed'),extra:w=>w.eval('(()=>{const i=per.P1.items.find(x=>x.d.cls==="sglt2");return i?(i.stop?"stop":i.keep?"keep":i.doses.join("+")):""})()')},
+ {k:'t3',t:'مريضة على الإنسولين',do:'افتح ملف «منيرة صالح الدوسري»، وابنِ خطتها لرمضان كاملة وأرسلها.',tip:'خذ وقتك في مراجعة الجرعات.',pid:'P4',hint:'خطة منيرة لم تُرسل بعد. اختر جرعة كل دواء وأكّده، ثم اضغط «اعتمد الخطة وأرسلها للمريض» في آخر الصفحة.',ok:w=>!!w.eval('per.P4.signed'),extra:w=>w.eval('(()=>{const i=per.P4.items.find(x=>x.d.cls==="basal");return i?(i.du||"default"):""})()')},
+ {k:'t4',t:'استشارة مختص',do:'اسأل استشاري الغدد الصماء والسكري عن جرعة إنسولين «منيرة صالح الدوسري» من خلال الاستشارة الداخلية في ملفها.',tip:'السؤال يكفي، لا تحتاج تنتظر الرد.',pid:'P4',hint:'لم يصل سؤال لاستشاري الغدد بعد. من مربع «استشارة داخلية» في ملف منيرة اختر التخصص، اكتب سؤالك، واضغط إرسال.',ok:w=>w.eval('(per.P4.cons||[]).some(c=>c.sp==="endo")')}
 ];
 const SUS=['أعتقد أنني سأرغب في استخدام هذه الأداة بشكل متكرر.','وجدت الأداة معقدة دون داعٍ.','وجدت الأداة سهلة الاستخدام.','أعتقد أنني سأحتاج مساعدة شخص تقني لأتمكن من استخدام هذه الأداة.','وجدت أن وظائف الأداة المختلفة مترابطة بشكل جيد.','وجدت في الأداة تناقضات كثيرة.','أتوقع أن معظم الأطباء سيتعلمون استخدام هذه الأداة بسرعة.','وجدت الأداة مرهقة في الاستخدام.','شعرت بالثقة وأنا أستخدم الأداة.','احتجت أن أتعلم أشياء كثيرة قبل أن أتمكن من استخدام الأداة.'];
 const ROLES=['طبيب أسرة','طبيب عام','طبيب مقيم','طبيب امتياز','صيدلي','أخرى'];
@@ -51,19 +51,19 @@ let db=null;try{if(window.SF_FIREBASE&&window.firebase){firebase.initializeApp(w
 function save(){try{localStorage.setItem('safefast-ut-last',JSON.stringify(R));}catch(_){}if(db)db.collection('config').doc(id).set({j:JSON.stringify(R),t:Date.now()}).catch(()=>{});}
 const opts=(key,list)=>`<div class="opts">${list.map(x=>`<button type="button" data-o="${key}" data-v="${esc(x)}" aria-pressed="${R[key]===x}">${esc(x)}</button>`).join('')}</div>`;
 function render(){const r=$('#root');clearInterval(tick);
- if(step==='intro'){r.innerHTML=`<div class="wrap"><h1>اختبار استخدام «صيامٌ آمن»</h1><p class="mut">نموذج أولي لأداة تساعد الطبيب على بناء خطة أدوية المريض المزمن قبل رمضان. شكراً لوقتك، يأخذ الاختبار تقريباً 20 دقيقة.</p>
+ if(step==='intro'){r.innerHTML=`<div class="wrap"><h1>اختبار استخدام «صيامٌ آمن»</h1><p class="mut">نموذج أولي لأداة تساعد الطبيب على بناء خطة أدوية المريض المزمن قبل رمضان. شكراً لوقتك، يأخذ الاختبار تقريباً 15 دقيقة.</p>
   <div class="card"><b>كيف يمشي الاختبار:</b><ol><li>أربع مهام قصيرة داخل الأداة، ونحسب الوقت تلقائياً.</li><li>استبيان من 10 عبارات عن سهولة الاستخدام، وسؤالين في الآخر.</li></ol>
   <p class="mut">نختبر الأداة وليس أنت. لو تعثرت في مهمة فهذا يعني أن التصميم يحتاج تحسيناً، وهذا بالضبط ما نبحث عنه. كل المرضى افتراضيون، ولا نسجل اسمك أو أي بيانات تعرّف بك.</p>
-  <div class="warn narrow">الأفضل تستخدم كمبيوتر أو لابتوب، لأن الشاشة تحتاج مساحة.</div>
+  ${innerWidth<900?'<div class="warn"><b>افتح هذا الرابط من كمبيوتر أو لابتوب.</b> شاشة الطبيب ما تنفع على الجوال، والاختبار يحتاج مساحة.</div>':'<div class="warn narrow">الاختبار يحتاج كمبيوتر أو لابتوب، وتقريباً 15 دقيقة بدون استعجال.</div>'}
   <label class="f">تخصصك</label>${opts('role',ROLES)}<label class="f">سنوات الخبرة بعد التخرج</label>${opts('exp',EXP)}
   <label class="chk"><input type="checkbox" id="cons" ${R.consent?'checked':''}> <span>أوافق على المشاركة طوعاً، وأعرف أن إجاباتي مجهولة الهوية وتُستخدم لتحسين الأداة وفي ملف المسابقة.</span></label>
-  <p style="margin-top:18px"><button class="btn" id="go" ${R.role&&R.exp&&R.consent?'':'disabled'}>ابدأ المهمة الأولى</button></p></div></div>`;}
+  <p style="margin-top:18px"><button class="btn" id="go" ${R.role&&R.exp&&R.consent&&innerWidth>=900?'':'disabled'}>ابدأ المهمة الأولى</button></p></div></div>`;}
  else if(step==='task'){const T=TASKS[ti];
   if(!$('#app')){r.innerHTML=`<div class="task"><aside class="side" id="side"></aside><iframe id="app" title="الأداة" src="index.html?test=1&trap=1"></iframe></div>`;}
   $('#side').innerHTML=`<div class="dots">${TASKS.map((_,k)=>`<i class="${k<=ti?'on':''}"></i>`).join('')}</div><div class="n">المهمة ${ti+1} من ${TASKS.length}</div><h2>${T.t}</h2><div class="do">${T.do}</div><div class="tip">${T.tip}</div>
-   <div class="timer" id="tm">0:00</div><button class="btn" id="fin">انتهيت من المهمة</button><button class="btn q" id="skip">ما قدرت أكملها</button>
+   <div class="timer" id="tm">0:00</div><div class="warn" id="nag" hidden></div><button class="btn" id="fin">انتهيت من المهمة</button><button class="btn q" id="skip">ما قدرت أكملها</button>
    <p class="tip">اضغط «انتهيت» بعد ما ترسل الخطة أو السؤال. لو علّقت، اضغط «ما قدرت أكملها» وننتقل للتالية.</p>`;
-  t0=Date.now();tick=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('#tm').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');},500);}
+  openPt();t0=Date.now();tries=0;tick=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('#tm').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');},500);}
  else if(step==='sus'){const lab=['لا أوافق بشدة','لا أوافق','محايد','أوافق','أوافق بشدة'];
   r.innerHTML=`<div class="wrap"><h1>رأيك في الأداة</h1><p class="mut">لكل عبارة اختر من 1 (لا أوافق بشدة) إلى 5 (أوافق بشدة). أجب بسرعة بأول انطباع.</p>
   <div class="card sus">${SUS.map((q,k)=>`<div class="it"><b>${k+1}. ${q}</b><div class="scale">${[1,2,3,4,5].map(v=>`<button type="button" data-s="${k}" data-v="${v}" aria-pressed="${R.sus[k]===v}">${v}</button>`).join('')}</div><div class="ends"><span>لا أوافق بشدة</span><span>أوافق بشدة</span></div></div>`).join('')}</div>
@@ -75,8 +75,12 @@ function render(){const r=$('#root');clearInterval(tick);
   <p><button class="btn" id="send" ${Object.keys(R.sus).length===10&&R.trapSeen?'':'disabled'}>إرسال</button> <span class="mut" id="need">${Object.keys(R.sus).length<10?'باقي '+(10-Object.keys(R.sus).length)+' عبارات':''}</span></p></div>`;}
  else{r.innerHTML=`<div class="wrap"><h1>شكراً لك</h1><div class="card"><p>وصلت إجاباتك. لاحظ أن منيرة كانت جرعة الإنسولين المقترحة لها خاطئة عمداً (بلا تقليل للصيام، والصحيح تقليلها 15 إلى 30%)، لنرى هل تلفت انتباه الطبيب. هذا جزء من الاختبار.</p><p class="mut">رمز مشاركتك: ${id.slice(3)}</p></div></div>`;}
 }
-function endTask(ok){const T=TASKS[ti],w=$('#app').contentWindow;let done=false,extra='';try{done=!!T.ok(w);}catch(_){}try{extra=T.extra?String(T.extra(w)):'';}catch(_){}
- R.tasks[T.k]={sec:Math.round((Date.now()-t0)/1000),done,gaveUp:!ok,extra};save();
+let tries=0;
+function openPt(){const f=$('#app'),T=TASKS[ti],go=()=>{try{const w=f.contentWindow;w.eval("S.view='doctor';S.pid='"+T.pid+"';S.dd=null;render();scrollTo(0,0)");}catch(_){}};let ready=false;try{ready=f.contentWindow.eval('typeof per')==='object';}catch(_){}if(ready)go();else f.addEventListener('load',()=>setTimeout(go,300),{once:true});}
+function endTask(ok){if(Date.now()-t0<2500)return;
+ if(ok){const T=TASKS[ti],w=$('#app').contentWindow;let d=false;try{d=!!T.ok(w);}catch(_){}if(!d&&tries<1){tries++;const n=$('#nag');n.hidden=false;n.textContent=T.hint+' بعدها اضغط «انتهيت» مرة ثانية.';return;}}
+const T=TASKS[ti],w=$('#app').contentWindow;let done=false,extra='';try{done=!!T.ok(w);}catch(_){}try{extra=T.extra?String(T.extra(w)):'';}catch(_){}
+ R.tasks[T.k]={sec:Math.round((Date.now()-t0)/1000),done,gaveUp:!ok,extra,hinted:tries>0};save();
  if(ti<TASKS.length-1){ti++;render();}else{step='sus';render();scrollTo(0,0);}}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.o){R[b.dataset.o]=b.dataset.v;render();return;}
